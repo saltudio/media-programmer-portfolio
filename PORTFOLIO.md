@@ -86,6 +86,35 @@ from the finished scene.
 
 [![Sejarah Kediri](assets/sejarah-kediri.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/sejarah-kediri-3d-world.mp4)
 
+## Three.js and WebGL 3D
+
+Real-time 3D scenes built with Three.js and React Three Fiber inside
+Remotion, rendered frame by frame to vertical video. Selected work only.
+
+| Project | Output | Video | Technique |
+| --- | --- | --- | --- |
+| Badak Jawa relocation explainer | 1080x1920, 30 fps, 60.0 s | [Watch / download](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/badak-jawa-threejs.mp4) | Three.js rhino scene and Java map in code, React Three Fiber canvas, Remotion timing |
+| Ujung Kulon explainer | 1080x1920, 30 fps, 60.0 s | [Watch / download](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/ujung-kulon-threejs.mp4) | Three.js environment scenes, camera moves per scene, caption automation |
+| Wiretap 3D short | 540x960, 60 fps, 60.0 s | [Watch / download](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/wiretap-3d-threejs.mp4) | Three.js 3D short at 60 fps, frame-driven animation, ffmpeg mux |
+
+### Badak Jawa relocation explainer
+[![Badak Jawa Three.js](assets/badak-jawa-threejs.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/badak-jawa-threejs.mp4)
+
+### Ujung Kulon explainer
+[![Ujung Kulon Three.js](assets/ujung-kulon-threejs.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/ujung-kulon-threejs.mp4)
+
+### Wiretap 3D short
+[![Wiretap 3D Three.js](assets/wiretap-3d-threejs.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/wiretap-3d-threejs.mp4)
+
+## Open source: lyric motion template
+
+[lyric-motion-template](https://github.com/saltudio/lyric-motion-template)
+is the cleaned motion system from production lyric videos, published MIT:
+timed lyric lines with typing reveal and word highlight capped at two
+lines, an easing kit, and camera relay moves. It ships no song lyrics, no
+audio, and no third-party code. Scene artwork from production videos is
+not included.
+
 ## Criteria, in order
 
 ### 1. Create technical tasks based on realistic audio, video, graphics, 3D or animation workflows
@@ -118,13 +147,16 @@ before the videos were uploaded.
 - Public portfolio and documentation: the
   [playable portfolio page](https://saltudio.github.io/media-programmer-portfolio/),
   this file, and [WORKFLOW.md](WORKFLOW.md).
-- 3D and rendering projects: the eight productions above, plus the
-  Bentang Jawa Blender scene.
+- 3D and rendering projects: the eight Blender productions above, three
+  Three.js and WebGL productions, plus the Bentang Jawa Blender scene.
 - Blender tool: `src/blender_scene.py`. FFmpeg project:
   `src/media_toolkit.py` and `src/frame_pipeline.py`.
-- Not claimed: open-source contributions to media software. Tools or
-  plugins for Maya, Houdini, Unreal Engine, Unity, Adobe products, or
-  DaVinci Resolve. OpenCV, digital signal processing, or shader projects.
+- Open-source contribution: [lyric-motion-template](https://github.com/saltudio/lyric-motion-template),
+  MIT, timed lyric lines, easing kit, camera relay. No lyrics, no audio,
+  no third-party code.
+- Not claimed: tools or plugins for Maya, Houdini, Unreal Engine, Unity,
+  Adobe products, or DaVinci Resolve. OpenCV, digital signal processing,
+  or shader projects.
 
 ### 6. Preferred qualifications
 

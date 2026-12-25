@@ -121,9 +121,12 @@ rules.
   plus the Bentang Jawa Blender scene.
 - Blender tool: `src/blender_scene.py`.
 - FFmpeg project: `src/media_toolkit.py` and `src/frame_pipeline.py`.
-- Not claimed: open-source contributions to media software. Tools or
-  plugins for Maya, Houdini, Unreal Engine, Unity, Adobe products, or
-  DaVinci Resolve. OpenCV, digital signal processing, or shader projects.
+- Open-source contribution: [lyric-motion-template](https://github.com/saltudio/lyric-motion-template),
+  MIT, timed lyric lines, easing kit, camera relay. No lyrics, no audio,
+  no third-party code.
+- Not claimed: tools or plugins for Maya, Houdini, Unreal Engine, Unity,
+  Adobe products, or DaVinci Resolve. OpenCV, digital signal processing,
+  or shader projects.
 
 ## 6. Preferred qualifications
 

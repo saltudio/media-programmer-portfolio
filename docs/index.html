@@ -69,6 +69,14 @@ footer{color:var(--muted);padding:44px 0 56px;font-size:14.5px}
 <p class="sub">Selected 3D productions, strongest first. Final videos play inline here and are also attached to the <a href="https://github.com/saltudio/media-programmer-portfolio/releases/tag/portfolio-videos-v1">portfolio-videos-v1 release</a>, uploaded as rendered with no re-encode. Resolution and duration verified by ffprobe.</p>
 <div class="grid" id="videos"></div>
 
+
+<h2>Three.js and WebGL 3D</h2>
+<p class="sub">Real-time 3D scenes built with Three.js and React Three Fiber inside Remotion, rendered frame by frame to vertical video. Selected work only.</p>
+<div class="grid" id="threejs"></div>
+
+<h2>Open source: lyric motion template</h2>
+<p class="sub"><a href="https://github.com/saltudio/lyric-motion-template">lyric-motion-template</a> is the cleaned motion system from production lyric videos, published MIT: timed lyric lines with typing reveal and word highlight capped at two lines, an easing kit, and camera relay moves. No song lyrics, no audio, no third-party code.</p>
+
 <h2>Criteria, in order</h2>
 <p class="sub">The Media Programmer criteria, with the public evidence for each one in this repo.</p>
 <table>
@@ -77,7 +85,7 @@ footer{color:var(--muted);padding:44px 0 56px;font-size:14.5px}
 <tr><td>2. Develop scripts, plugins, tools, pipelines, reference solutions and automated checks</td><td><a href="https://github.com/saltudio/media-programmer-portfolio/tree/main/src">src/</a> toolkit: <code>media_toolkit.py</code> (7 subcommands), <code>frame_pipeline.py</code>, <code>blender_scene.py</code>. Production pipelines in the videos above. Automated checks for spec, loudness, sync, and scene cuts.</td></tr>
 <tr><td>3. Evaluate generated code, processed media and technical deliverables</td><td>WORKFLOW.md section 3. Output is run and measured against the task spec, one criterion at a time. Section 7 is one complete example task.</td></tr>
 <tr><td>4. Identify problems involving media formats, quality, synchronization, performance, rendering, reproducibility or pipeline integration</td><td>WORKFLOW.md section 4. Format with <code>validate</code> and <code>probe</code>, quality with <code>audio-check</code>, synchronization with <code>sync</code>, rendering with contact sheets and scene cuts, reproducibility with the test suite, integration with JSON output and exit codes.</td></tr>
-<tr><td>5. Public proof of skill</td><td>This page and the <a href="https://github.com/saltudio/media-programmer-portfolio">GitHub repo</a>. Eight 3D productions with final videos in the release. Blender tool <code>blender_scene.py</code>. FFmpeg project <code>media_toolkit.py</code>. Not claimed: open-source contributions to media software, tools for Maya, Houdini, Unreal Engine, Unity, Adobe products, or DaVinci Resolve, OpenCV, digital signal processing, or shader projects.</td></tr>
+<tr><td>5. Public proof of skill</td><td>This page and the <a href="https://github.com/saltudio/media-programmer-portfolio">GitHub repo</a>. Eight Blender productions and three Three.js productions with final videos in the release. Blender tool <code>blender_scene.py</code>. FFmpeg project <code>media_toolkit.py</code>. Open-source contribution: <a href="https://github.com/saltudio/lyric-motion-template">lyric-motion-template</a>, MIT. Not claimed: tools for Maya, Houdini, Unreal Engine, Unity, Adobe products, or DaVinci Resolve, OpenCV, digital signal processing, or shader projects.</td></tr>
 <tr><td>6. Preferred qualifications</td><td>Substantive tool and automated workflow in <code>src/</code>. Python throughout, standard library plus ffmpeg. Reproducible checks: <a href="https://github.com/saltudio/media-programmer-portfolio/tree/main/tests">9 tests</a> with generated media and known answers.</td></tr>
 </table>
 
@@ -117,6 +125,18 @@ const projects=[
 ["Sejarah Kediri 3D world","sejarah-kediri.jpg","sejarah-kediri-3d-world.mp4","1080x1920, 30 fps, 65.7 s","Procedural 3D city world in Blender, Eevee and Cycles probes on cloud GPU."]
 ];
 document.getElementById("videos").innerHTML=projects.map(p=>`
+<article class="card">
+<video controls preload="metadata" playsinline poster="assets/${p[1]}" src="${REL}${p[2]}"></video>
+<div class="body"><h3>${p[0]}</h3><p class="meta">${p[3]}</p><p class="tech">${p[4]}</p>
+<a class="watch" href="${REL}${p[2]}">Watch / download MP4</a></div>
+</article>`).join("");
+
+const threejs=[
+["Badak Jawa relocation explainer","badak-jawa-threejs.jpg","badak-jawa-threejs.mp4","1080x1920, 30 fps, 60.0 s","Three.js rhino scene and Java map in code, React Three Fiber canvas, Remotion timing."],
+["Ujung Kulon explainer","ujung-kulon-threejs.jpg","ujung-kulon-threejs.mp4","1080x1920, 30 fps, 60.0 s","Three.js environment scenes, camera moves per scene, caption automation."],
+["Wiretap 3D short","wiretap-3d-threejs.jpg","wiretap-3d-threejs.mp4","540x960, 60 fps, 60.0 s","Three.js 3D short at 60 fps, frame-driven animation, ffmpeg mux."]
+];
+document.getElementById("threejs").innerHTML=threejs.map(p=>`
 <article class="card">
 <video controls preload="metadata" playsinline poster="assets/${p[1]}" src="${REL}${p[2]}"></video>
 <div class="body"><h3>${p[0]}</h3><p class="meta">${p[3]}</p><p class="tech">${p[4]}</p>
