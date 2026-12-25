@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+demo/sample.mp4
+demo/sample_delayed.wav
+demo/from_frames.mp4
+demo/frames/
+demo/blender_out/
