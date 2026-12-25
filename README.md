@@ -9,11 +9,41 @@ Built from production experience shipping vertical video: Blender and
 Remotion renders, frame-sequence muxing, loudness checks, and spec
 validation before delivery.
 
+**▶ Playable portfolio: https://saltudio.github.io/media-programmer-portfolio/**
+(press play on each production; GitHub markdown cannot play release
+videos inline).
+
 See [PORTFOLIO.md](PORTFOLIO.md) for the 3D productions behind this
 toolkit: procedural Blender scenes, chunked cloud GPU rendering, frame
 pipelines and caption automation, with stills and final videos from the
 real renders. See [WORKFLOW.md](WORKFLOW.md) for the task creation,
 automated check, and evaluation workflow built on this toolkit.
+
+## How this repo maps to Media Programmer criteria
+
+| Criterion | Evidence in this repo |
+| --- | --- |
+| Personally built a media tool / automated a workflow | `src/media_toolkit.py`, `src/frame_pipeline.py`, `src/blender_scene.py` |
+| Create technical tasks from realistic workflows | [WORKFLOW.md](WORKFLOW.md) section 1, task spec format from real failure modes |
+| Scripts, tools, pipelines, reference solutions | Toolkit above plus production pipelines in [PORTFOLIO.md](PORTFOLIO.md) |
+| Automated checks, objective standards | `validate` exit code 0/1, `audio-check` LUFS, `sync`, `scenes`; 9 tests in `tests/` |
+| Evaluate generated code and media | WORKFLOW.md sections 3 and 4, evaluation rubric plus end-to-end example task |
+| Strong programming, Python preferred | All tools and Blender scene builders are Python, standard library plus ffmpeg |
+| Testing outputs, reproducible checks | `python3 -m unittest discover -s tests -v`, `python3 demo/run_demo.py` |
+| Public proof of skill | Playable portfolio on GitHub Pages, final videos in the portfolio-videos-v1 release |
+
+## Repository structure
+
+```text
+docs/index.html   GitHub Pages playable portfolio
+PORTFOLIO.md      Curated productions, stills, pipeline patterns, honest limits
+WORKFLOW.md       Task creation, automated checks, evaluation workflow
+src/              media_toolkit.py, frame_pipeline.py, blender_scene.py
+tests/            9 end-to-end tests with generated sample media
+demo/             run_demo.py, results.json
+examples/         Spec JSON and Blender parameter JSON
+assets/           Still frames from the real final renders
+```
 
 ## Problem
 

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Programmer Portfolio, Achmad Faizal</title>
+<meta name="description" content="Code-driven 3D and video productions, media QA toolkit, automated checks. Python, ffmpeg, Blender, Remotion.">
+<style>
+:root{--bg:#0f1115;--surface:#171b22;--surface2:#1e242e;--text:#eef1f6;--muted:#a7b0bf;--accent:#6ea8fe;--border:#2a3140;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 28px}
+.eyebrow{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:760px;font-size:18px;margin:0 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:600;font-size:15px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#0b1220}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+h2{font-size:26px;margin:44px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px;max-width:820px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card video,.card img.poster{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block;max-height:520px}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:18px}
+.meta{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.02em}
+.tech{color:var(--muted);font-size:14.5px;margin:0;flex:1}
+.watch{font-weight:700;font-size:14.5px}
+.badge{align-self:flex-start;background:var(--surface2);border:1px solid var(--border);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface2);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+code{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:.92em}
+footer{color:var(--muted);padding:44px 0 56px;font-size:14.5px}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card .body{padding:12px}.card h3{font-size:15px}.tech{font-size:13px}header{padding-top:36px}}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="eyebrow">Media Programmer Portfolio</p>
+<h1>Code-driven 3D video,<br>with automated QA.</h1>
+<p class="lede">Production work by Achmad Faizal (Saltudio). Procedural Blender scenes written in Python, chunked cloud GPU rendering, ffmpeg frame pipelines, caption automation, and a tested media QA toolkit. Press play on any production below.</p>
+<div class="actions">
+<a class="btn primary" href="https://github.com/saltudio/media-programmer-portfolio">GitHub repo</a>
+<a class="btn" href="https://github.com/saltudio/media-programmer-portfolio/blob/main/WORKFLOW.md">Workflow and criteria</a>
+<a class="btn" href="https://github.com/saltudio/media-programmer-portfolio/blob/main/PORTFOLIO.md">Portfolio notes</a>
+</div>
+</header>
+
+<h2>Latest 3D scene</h2>
+<p class="sub">Bentang Jawa road bike. Blender mountain scene with PBR texture sets, procedural rider and road. Preview video is being rendered and will replace the still here.</p>
+<div class="grid">
+<article class="card">
+<img class="poster" src="assets/bentang-jawa-road-bike.jpg" alt="Bentang Jawa road bike Blender scene">
+<div class="body"><span class="badge">Preview rendering</span><h3>Bentang Jawa road bike</h3>
+<p class="meta">Blender scene, still from finished scene</p>
+<p class="tech">PBR asphalt, rock and grass texture sets, HDRI lighting, procedural road and rider, road-bike model placed by script.</p></div>
+</article>
+</div>
+
+<h2>Selected productions</h2>
+<p class="sub">Curated strongest 3D productions. Final videos play inline here and are also attached to the <a href="https://github.com/saltudio/media-programmer-portfolio/releases/tag/portfolio-videos-v1">portfolio-videos-v1 release</a>, uploaded as rendered with no re-encode. Resolution and duration verified by ffprobe.</p>
+<div class="grid" id="videos"></div>
+
+<h2>How this maps to Media Programmer criteria</h2>
+<p class="sub">Each criterion, and the public evidence for it in this repo.</p>
+<table>
+<tr><th>Criterion</th><th>Evidence</th></tr>
+<tr><td>Personally built a media tool or automated a technical workflow</td><td><a href="https://github.com/saltudio/media-programmer-portfolio/tree/main/src">src/</a> toolkit: <code>media_toolkit.py</code> (7 subcommands), <code>frame_pipeline.py</code>, <code>blender_scene.py</code>. Python standard library plus ffmpeg/ffprobe, JSON in and out.</td></tr>
+<tr><td>Create technical tasks from realistic workflows</td><td><a href="https://github.com/saltudio/media-programmer-portfolio/blob/main/WORKFLOW.md">WORKFLOW.md</a> section 1: task spec format built from real production failure modes, acceptance criteria written before assignment.</td></tr>
+<tr><td>Scripts, plugins, tools, pipelines, reference solutions</td><td>Toolkit above, plus production pipelines in the videos on this page: procedural Blender Python, chunked T4/L4 GPU rendering, mixed-padding frame muxing, caption automation.</td></tr>
+<tr><td>Automated checks, objective standards</td><td><code>validate</code> spec check with exit code 0/1, <code>audio-check</code> LUFS and true peak, <code>sync</code> offset estimation, <code>scenes</code> cut detection. <a href="https://github.com/saltudio/media-programmer-portfolio/tree/main/tests">9 tests</a>, generated sample media, known-answer checks.</td></tr>
+<tr><td>Evaluate generated code, processed media, deliverables</td><td>WORKFLOW.md sections 3 and 4: evaluation rubric for format, quality, synchronization, performance, rendering, reproducibility, pipeline integration, with one end-to-end example task.</td></tr>
+<tr><td>Strong programming, Python preferred</td><td>All tools and scene builders are Python. Blender scenes are generated by scripts, not hand-modeled, so they rebuild reproducibly.</td></tr>
+<tr><td>Testing media outputs, reproducible checks</td><td><code>python3 -m unittest discover -s tests -v</code> and <code>python3 demo/run_demo.py</code> regenerate media and verify behavior end to end.</td></tr>
+</table>
+
+<footer>
+<p>Honest limits: <code>blender_scene.py</code> in the repo is verified by syntax check and dry-run scene plan; the production renders above used project-specific Blender Python scripts on cloud GPUs, not published here. Characters are procedural and stylized, not photoreal scanned humans. Stills are frames from the real final files.</p>
+<p>Achmad Faizal, Tulungagung, Indonesia (WIB, UTC+7). Available 15+ hours per week, flexible schedule.</p>
+</footer>
+</div>
+<script>
+const REL="https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/";
+const projects=[
+["Rajab Qadha 3D story","rajab-qadha.jpg","rajab-qadha-3d-story.mp4","1080x1920, 30 fps, 55.4 s","Blender Cycles with denoiser, chunked L4 render, procedural 3D characters, caption automation."],
+["Dirty Latte product film","dirty-latte.jpg","dirty-latte-product-film.mp4","1080x1920, 30 fps, 51.4 s","Blender 3D product scenes, 1542 frames rendered in T4 chunks with per-chunk download, ffmpeg mux."],
+["El Nino Indonesia explainer","el-nino-indonesia.jpg","el-nino-indonesia-explainer.mp4","1080x1920, 30 fps, 42.5 s","Blender 3D geo explainer, chunked render, data-driven on-screen figures."],
+["WhatsApp Down news explainer","whatsapp-down.jpg","whatsapp-down-news-explainer.mp4","1080x1920, 30 fps, 57.4 s","Scene-sheet-first Blender reconstruction, chunked render, caption timing."],
+["Amran voxel explainer","amran-voxel.jpg","amran-voxel-explainer.mp4","1080x1920, 30 fps, 60.0 s","Voxel-style Blender world generated in code, Cycles with denoiser, segment renders."],
+["Kawin Tangkap Sumba explainer","kawin-tangkap-sumba.jpg","kawin-tangkap-sumba-explainer.mp4","1080x1920, 30 fps, 61.5 s","Voxel diorama scenes, T4 chunk render, voiceover-driven timing."],
+["Tambang Pongkor mine documentary","tambang-pongkor.jpg","tambang-pongkor-mine-documentary.mp4","1080x1920, 30 fps, 82.7 s","3D geo-documentary, sharded render segments, overlay panels kept off the key visual."],
+["Sejarah Kediri 3D world","sejarah-kediri.jpg","sejarah-kediri-3d-world.mp4","1080x1920, 30 fps, 65.7 s","Procedural 3D city world in Blender, Eevee and Cycles probes on cloud GPU."]
+];
+document.getElementById("videos").innerHTML=projects.map(p=>`
+<article class="card">
+<video controls preload="metadata" playsinline poster="assets/${p[1]}" src="${REL}${p[2]}"></video>
+<div class="body"><h3>${p[0]}</h3><p class="meta">${p[3]}</p><p class="tech">${p[4]}</p>
+<a class="watch" href="${REL}${p[2]}">Watch / download MP4</a></div>
+</article>`).join("");
+</script>
+</body>
+</html>

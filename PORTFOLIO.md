@@ -5,7 +5,12 @@ strongest 3D productions, each built with code-driven pipelines:
 procedural Blender scenes written in Python, GPU chunk rendering on cloud
 notebooks, ffmpeg frame muxing, and automated caption timing.
 
-Click any still to watch the final video. Videos are attached to the
+## ▶ Watch the videos inline: https://saltudio.github.io/media-programmer-portfolio/
+
+GitHub markdown cannot play release videos inline, so the playable
+portfolio lives on GitHub Pages. Every production below plays there with
+controls. On this page, click any still to watch or download the final
+video. Videos are attached to the
 [portfolio-videos-v1 release](https://github.com/saltudio/media-programmer-portfolio/releases/tag/portfolio-videos-v1),
 uploaded as rendered with no re-encode. Resolution and duration were
 verified by ffprobe. See [WORKFLOW.md](WORKFLOW.md) for how these
@@ -42,27 +47,43 @@ from the finished scene.
 ## Preview stills, click to watch
 
 ### Rajab Qadha 3D story
+<video controls preload="metadata" width="360" poster="https://raw.githubusercontent.com/saltudio/media-programmer-portfolio/main/assets/rajab-qadha.jpg" src="https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/rajab-qadha-3d-story.mp4"></video>
+
 [![Rajab Qadha](assets/rajab-qadha.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/rajab-qadha-3d-story.mp4)
 
 ### Dirty Latte product film
+<video controls preload="metadata" width="360" poster="https://raw.githubusercontent.com/saltudio/media-programmer-portfolio/main/assets/dirty-latte.jpg" src="https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/dirty-latte-product-film.mp4"></video>
+
 [![Dirty Latte](assets/dirty-latte.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/dirty-latte-product-film.mp4)
 
 ### El Nino Indonesia explainer
+<video controls preload="metadata" width="360" poster="https://raw.githubusercontent.com/saltudio/media-programmer-portfolio/main/assets/el-nino-indonesia.jpg" src="https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/el-nino-indonesia-explainer.mp4"></video>
+
 [![El Nino Indonesia](assets/el-nino-indonesia.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/el-nino-indonesia-explainer.mp4)
 
 ### WhatsApp Down news explainer
+<video controls preload="metadata" width="360" poster="https://raw.githubusercontent.com/saltudio/media-programmer-portfolio/main/assets/whatsapp-down.jpg" src="https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/whatsapp-down-news-explainer.mp4"></video>
+
 [![WhatsApp Down](assets/whatsapp-down.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/whatsapp-down-news-explainer.mp4)
 
 ### Amran voxel explainer
+<video controls preload="metadata" width="360" poster="https://raw.githubusercontent.com/saltudio/media-programmer-portfolio/main/assets/amran-voxel.jpg" src="https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/amran-voxel-explainer.mp4"></video>
+
 [![Amran voxel](assets/amran-voxel.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/amran-voxel-explainer.mp4)
 
 ### Kawin Tangkap Sumba explainer
+<video controls preload="metadata" width="360" poster="https://raw.githubusercontent.com/saltudio/media-programmer-portfolio/main/assets/kawin-tangkap-sumba.jpg" src="https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/kawin-tangkap-sumba-explainer.mp4"></video>
+
 [![Kawin Tangkap Sumba](assets/kawin-tangkap-sumba.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/kawin-tangkap-sumba-explainer.mp4)
 
 ### Tambang Pongkor mine documentary
+<video controls preload="metadata" width="360" poster="https://raw.githubusercontent.com/saltudio/media-programmer-portfolio/main/assets/tambang-pongkor.jpg" src="https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/tambang-pongkor-mine-documentary.mp4"></video>
+
 [![Tambang Pongkor](assets/tambang-pongkor.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/tambang-pongkor-mine-documentary.mp4)
 
 ### Sejarah Kediri 3D world
+<video controls preload="metadata" width="360" poster="https://raw.githubusercontent.com/saltudio/media-programmer-portfolio/main/assets/sejarah-kediri.jpg" src="https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/sejarah-kediri-3d-world.mp4"></video>
+
 [![Sejarah Kediri](assets/sejarah-kediri.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/sejarah-kediri-3d-world.mp4)
 
 ## Pipeline patterns used across projects
