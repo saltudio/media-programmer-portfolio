@@ -11,7 +11,9 @@ validation before delivery.
 
 See [PORTFOLIO.md](PORTFOLIO.md) for the 3D productions behind this
 toolkit: procedural Blender scenes, chunked cloud GPU rendering, frame
-pipelines and caption automation, with stills from the real final renders.
+pipelines and caption automation, with stills and final videos from the
+real renders. See [WORKFLOW.md](WORKFLOW.md) for the task creation,
+automated check, and evaluation workflow built on this toolkit.
 
 ## Problem
 
@@ -23,7 +25,7 @@ a reproducible, scriptable check with objective pass/fail output.
 
 ## Features
 
-`src/media_toolkit.py` — one CLI, seven subcommands:
+`src/media_toolkit.py`: one CLI, seven subcommands:
 
 | Command | What it does |
 | --- | --- |
@@ -35,13 +37,13 @@ a reproducible, scriptable check with objective pass/fail output.
 | `validate` | Check a file against a JSON spec (size, fps, codecs, duration, audio); exit 0/1 |
 | `sync` | Estimate audio sync offset between two files by cross-correlating RMS envelopes |
 
-`src/frame_pipeline.py` — frame sequence to MP4. Handles the mixed
+`src/frame_pipeline.py`: frame sequence to MP4. Handles the mixed
 zero-padding that Remotion and chunked renders produce (`frame_00.png`,
 `frame_512.png`, `frame_0982.png`) by staging uniformly named symlinks,
 reports missing frame indices, muxes loudness-normalized audio, and
 validates the output.
 
-`src/blender_scene.py` — headless Blender procedural scene renderer driven
+`src/blender_scene.py`: headless Blender procedural scene renderer driven
 by a JSON parameter file (objects, materials, spin keyframes, orbiting
 camera, sun light, Eevee). Runs inside Blender for real renders and as a
 plain Python dry-run elsewhere, printing the validated scene plan as JSON
@@ -82,7 +84,7 @@ mixed-padding frame muxing, and the Blender dry-run plan.
 
 ```bash
 python3 -m unittest discover -s tests -v
-# Ran 9 tests in ~2.3s — OK
+# Ran 9 tests in ~2.3s: OK
 ```
 
 ## Demo

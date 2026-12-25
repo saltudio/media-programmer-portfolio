@@ -1,18 +1,69 @@
 # 3D and Media Programming Portfolio
 
-Production work by Achmad Faizal (Saltudio). Every project below was built
-with code-driven pipelines: procedural Blender scenes written in Python,
-programmatic video in Remotion (React and TypeScript), GPU chunk rendering
-on cloud notebooks, ffmpeg frame muxing, and automated caption timing.
-Final videos are not stored in this repo because of file size. Each entry
-shows a frame taken from the real final render, with resolution and
-duration verified by ffprobe.
+Production work by Achmad Faizal (Saltudio). A curated selection of the
+strongest 3D productions, each built with code-driven pipelines:
+procedural Blender scenes written in Python, GPU chunk rendering on cloud
+notebooks, ffmpeg frame muxing, and automated caption timing.
+
+Click any still to watch the final video. Videos are attached to the
+[portfolio-videos-v1 release](https://github.com/saltudio/media-programmer-portfolio/releases/tag/portfolio-videos-v1),
+uploaded as rendered with no re-encode. Resolution and duration were
+verified by ffprobe. See [WORKFLOW.md](WORKFLOW.md) for how these
+productions map to technical task creation, automated checks, and
+evaluation criteria.
 
 The companion toolkit in this repo (`src/media_toolkit.py`,
 `src/frame_pipeline.py`, `src/blender_scene.py`) packages the QA and
 automation layer these productions needed: spec validation, loudness
 checks, sync offset estimation, mixed-padding frame muxing, and a
 JSON-driven headless Blender scene builder.
+
+## Latest 3D scene: Bentang Jawa road bike
+
+Blender mountain scene with PBR texture sets, procedural rider and road.
+Preview video is being rendered and will be added here. Still below is
+from the finished scene.
+
+![Bentang Jawa road bike](assets/bentang-jawa-road-bike.jpg)
+
+## Selected productions
+
+| Project | Output | Video | Technique |
+| --- | --- | --- | --- |
+| Rajab Qadha 3D story | 1080x1920, 30 fps, 55.4 s | [Watch / download](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/rajab-qadha-3d-story.mp4) | Blender Cycles with denoiser, chunked L4 render, procedural 3D characters, caption automation |
+| Dirty Latte product film | 1080x1920, 30 fps, 51.4 s | [Watch / download](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/dirty-latte-product-film.mp4) | Blender 3D product scenes, 1542 frames rendered in T4 chunks with per-chunk download, ffmpeg mux |
+| El Nino Indonesia explainer | 1080x1920, 30 fps, 42.5 s | [Watch / download](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/el-nino-indonesia-explainer.mp4) | Blender 3D geo explainer, chunked render, data-driven on-screen figures |
+| WhatsApp Down news explainer | 1080x1920, 30 fps, 57.4 s | [Watch / download](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/whatsapp-down-news-explainer.mp4) | Scene-sheet-first Blender reconstruction, chunked render, caption timing |
+| Amran voxel explainer | 1080x1920, 30 fps, 60.0 s | [Watch / download](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/amran-voxel-explainer.mp4) | Voxel-style Blender world generated in code, Cycles with denoiser, segment renders |
+| Kawin Tangkap Sumba explainer | 1080x1920, 30 fps, 61.5 s | [Watch / download](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/kawin-tangkap-sumba-explainer.mp4) | Voxel diorama scenes, T4 chunk render, voiceover-driven timing |
+| Tambang Pongkor mine documentary | 1080x1920, 30 fps, 82.7 s | [Watch / download](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/tambang-pongkor-mine-documentary.mp4) | 3D geo-documentary, sharded render segments, overlay panels kept off the key visual |
+| Sejarah Kediri 3D world | 1080x1920, 30 fps, 65.7 s | [Watch / download](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/sejarah-kediri-3d-world.mp4) | Procedural 3D city world in Blender, Eevee and Cycles probes on cloud GPU |
+
+## Preview stills, click to watch
+
+### Rajab Qadha 3D story
+[![Rajab Qadha](assets/rajab-qadha.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/rajab-qadha-3d-story.mp4)
+
+### Dirty Latte product film
+[![Dirty Latte](assets/dirty-latte.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/dirty-latte-product-film.mp4)
+
+### El Nino Indonesia explainer
+[![El Nino Indonesia](assets/el-nino-indonesia.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/el-nino-indonesia-explainer.mp4)
+
+### WhatsApp Down news explainer
+[![WhatsApp Down](assets/whatsapp-down.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/whatsapp-down-news-explainer.mp4)
+
+### Amran voxel explainer
+[![Amran voxel](assets/amran-voxel.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/amran-voxel-explainer.mp4)
+
+### Kawin Tangkap Sumba explainer
+[![Kawin Tangkap Sumba](assets/kawin-tangkap-sumba.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/kawin-tangkap-sumba-explainer.mp4)
+
+### Tambang Pongkor mine documentary
+[![Tambang Pongkor](assets/tambang-pongkor.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/tambang-pongkor-mine-documentary.mp4)
+
+### Sejarah Kediri 3D world
+[![Sejarah Kediri](assets/sejarah-kediri.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/sejarah-kediri-3d-world.mp4)
 
 ## Pipeline patterns used across projects
 
@@ -33,61 +84,6 @@ JSON-driven headless Blender scene builder.
   contact sheets for visual review, loudness measurement, and frame checks
   before delivery. The toolkit in this repo automates these checks.
 
-## Projects
-
-| Project | Output | Technique |
-| --- | --- | --- |
-| Rajab Qadha 3D story | 1080x1920, 30 fps, 55.4 s | Blender Cycles with denoiser, chunked L4 render, procedural 3D characters, caption automation |
-| Dirty Latte product film | 1080x1920, 30 fps, 51.4 s | Blender 3D product scenes, 1542 frames rendered in T4 chunks with per-chunk download, ffmpeg mux |
-| El Nino Indonesia explainer | 1080x1920, 30 fps, 42.5 s | Blender 3D geo explainer, chunked render, data-driven on-screen figures |
-| WhatsApp Down news explainer | 1080x1920, 30 fps, 57.4 s | Scene-sheet-first Blender reconstruction, chunked render, caption timing |
-| Amran voxel explainer | 1080x1920, 30 fps, 60.0 s | Voxel-style Blender world generated in code, Cycles with denoiser, segment renders |
-| Kawin Tangkap Sumba explainer | 1080x1920, 30 fps, 61.5 s | Voxel diorama scenes, T4 chunk render, voiceover-driven timing |
-| Tambang Pongkor mine documentary | 1080x1920, 30 fps, 82.7 s | 3D geo-documentary, sharded render segments, overlay panels kept off the key visual |
-| Sejarah Kediri 3D world | 1080x1920, 30 fps, 65.7 s | Procedural 3D city world in Blender, Eevee and Cycles probes on cloud GPU |
-| Vox Cawapres voxel explainer | 1080x1920, 30 fps, 46.9 s | Code-generated voxel sets and characters, segment rendering, caption automation |
-| Como FC timeline | 540x960, 60 fps, 60.0 s | Programmatic motion timeline, generated scene stills composited in code |
-| Oren Rubik POC | 1080x1920, 30 fps, 9.0 s | 3D character proof of concept, procedural animation |
-| Bentang Jawa road bike | still, render pending | Blender mountain scene still, PBR texture sets, procedural rider and road |
-
-## Stills from final renders
-
-### Rajab Qadha 3D story
-![Rajab Qadha](assets/rajab-qadha.jpg)
-
-### Dirty Latte product film
-![Dirty Latte](assets/dirty-latte.jpg)
-
-### El Nino Indonesia explainer
-![El Nino Indonesia](assets/el-nino-indonesia.jpg)
-
-### WhatsApp Down news explainer
-![WhatsApp Down](assets/whatsapp-down.jpg)
-
-### Amran voxel explainer
-![Amran voxel](assets/amran-voxel.jpg)
-
-### Kawin Tangkap Sumba explainer
-![Kawin Tangkap Sumba](assets/kawin-tangkap-sumba.jpg)
-
-### Tambang Pongkor mine documentary
-![Tambang Pongkor](assets/tambang-pongkor.jpg)
-
-### Sejarah Kediri 3D world
-![Sejarah Kediri](assets/sejarah-kediri.jpg)
-
-### Vox Cawapres voxel explainer
-![Vox Cawapres](assets/vox-cawapres.jpg)
-
-### Como FC timeline
-![Como FC](assets/como-fc.jpg)
-
-### Oren Rubik POC
-![Oren Rubik POC](assets/oren-rubik-poc.jpg)
-
-### Bentang Jawa road bike (still)
-![Bentang Jawa road bike](assets/bentang-jawa-road-bike.jpg)
-
 ## Honest limits
 
 - `src/blender_scene.py` in this repo is verified by syntax check and
@@ -96,7 +92,7 @@ JSON-driven headless Blender scene builder.
   GPUs, which are not published here.
 - Characters in these productions are procedural and stylized. They are not
   photoreal scanned humans.
-- Bentang Jawa is a finished still, not a finished film. Its final render
-  has not started.
+- Bentang Jawa preview video is still rendering. The still above is from
+  the finished scene, and the video link will replace this note when the
+  render lands.
 - Stills are frames from the real final files, downscaled to 480 px wide.
-  Full videos are available on request.
