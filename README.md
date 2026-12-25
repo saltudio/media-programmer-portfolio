@@ -9,6 +9,10 @@ Built from production experience shipping vertical video: Blender and
 Remotion renders, frame-sequence muxing, loudness checks, and spec
 validation before delivery.
 
+See [PORTFOLIO.md](PORTFOLIO.md) for the 3D productions behind this
+toolkit: procedural Blender scenes, chunked cloud GPU rendering, frame
+pipelines and caption automation, with stills from the real final renders.
+
 ## Problem
 
 Media pipelines fail quietly: a renderer writes frame files with inconsistent
