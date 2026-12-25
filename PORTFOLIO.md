@@ -1,9 +1,9 @@
 # 3D and Media Programming Portfolio
 
-Production work by Achmad Faizal (Saltudio). A curated selection of the
-strongest 3D productions, each built with code-driven pipelines:
-procedural Blender scenes written in Python, GPU chunk rendering on cloud
-notebooks, ffmpeg frame muxing, and automated caption timing.
+Production work by Achmad Faizal (Saltudio), 3D artist and media
+programmer. Selected 3D productions built with code: procedural Blender
+scenes written in Python, chunked GPU rendering on cloud notebooks,
+ffmpeg frame muxing, and caption timing from voiceover data.
 
 ## ▶ Watch the videos inline: https://saltudio.github.io/media-programmer-portfolio/
 
@@ -85,6 +85,51 @@ from the finished scene.
 <video controls preload="metadata" width="360" poster="https://raw.githubusercontent.com/saltudio/media-programmer-portfolio/main/assets/sejarah-kediri.jpg" src="https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/sejarah-kediri-3d-world.mp4"></video>
 
 [![Sejarah Kediri](assets/sejarah-kediri.jpg)](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/sejarah-kediri-3d-world.mp4)
+
+## Criteria, in order
+
+### 1. Create technical tasks based on realistic audio, video, graphics, 3D or animation workflows
+
+[WORKFLOW.md](WORKFLOW.md) section 1. Task specs are written from real
+production failure modes, with acceptance criteria a script can check.
+
+### 2. Develop scripts, tools, pipelines, reference solutions and automated checks
+
+The productions above run on procedural Blender Python, chunked GPU
+rendering, ffmpeg muxing, and caption timing. The reusable layer is in
+this repo: `src/media_toolkit.py`, `src/frame_pipeline.py`,
+`src/blender_scene.py`, with automated checks for spec, loudness, sync,
+and scene cuts.
+
+### 3. Evaluate generated code, processed media and technical deliverables
+
+[WORKFLOW.md](WORKFLOW.md) section 3. Output is run and measured against
+the task spec, one criterion at a time.
+
+### 4. Identify problems involving media formats, quality, synchronization, performance, rendering, reproducibility or pipeline integration
+
+[WORKFLOW.md](WORKFLOW.md) section 4 lists the check for each area.
+Resolution and duration in the table above were verified by ffprobe
+before the videos were uploaded.
+
+### 5. Public proof of skill
+
+- GitHub repository with media tools: this repo.
+- Public portfolio and documentation: the
+  [playable portfolio page](https://saltudio.github.io/media-programmer-portfolio/),
+  this file, and [WORKFLOW.md](WORKFLOW.md).
+- 3D and rendering projects: the eight productions above, plus the
+  Bentang Jawa Blender scene.
+- Blender tool: `src/blender_scene.py`. FFmpeg project:
+  `src/media_toolkit.py` and `src/frame_pipeline.py`.
+- Not claimed: open-source contributions to media software. Tools or
+  plugins for Maya, Houdini, Unreal Engine, Unity, Adobe products, or
+  DaVinci Resolve. OpenCV, digital signal processing, or shader projects.
+
+### 6. Preferred qualifications
+
+Substantive tool and automated workflow in `src/`. Python throughout.
+Reproducible checks: 9 tests with generated media and known answers.
 
 ## Pipeline patterns used across projects
 

@@ -1,83 +1,87 @@
 # Media QA and Automation Toolkit
 
-Python tools for automated media quality checks and render pipelines, built
-on ffmpeg/ffprobe with the standard library only. Every command prints JSON
-and validation returns a process exit code, so the tools drop straight into
-CI or batch render pipelines.
+Python tools for media quality checks and render pipelines. Built on
+ffmpeg and ffprobe, standard library only. Every command prints JSON.
+Validation returns an exit code, so the tools can run in CI or in a batch
+render pipeline.
 
-Built from production experience shipping vertical video: Blender and
+The tools come from production work on vertical video: Blender and
 Remotion renders, frame-sequence muxing, loudness checks, and spec
 validation before delivery.
 
-**▶ Playable portfolio: https://saltudio.github.io/media-programmer-portfolio/**
-(press play on each production; GitHub markdown cannot play release
-videos inline).
+**Playable portfolio: https://saltudio.github.io/media-programmer-portfolio/**
+Press play on each production there. GitHub markdown cannot play release
+videos inline.
 
-See [PORTFOLIO.md](PORTFOLIO.md) for the 3D productions behind this
-toolkit: procedural Blender scenes, chunked cloud GPU rendering, frame
-pipelines and caption automation, with stills and final videos from the
-real renders. See [WORKFLOW.md](WORKFLOW.md) for the task creation,
-automated check, and evaluation workflow built on this toolkit.
+- [PORTFOLIO.md](PORTFOLIO.md): selected 3D productions, stills, final
+  videos, pipeline notes, honest limits.
+- [WORKFLOW.md](WORKFLOW.md): how technical tasks are written, checked,
+  and evaluated with this toolkit.
 
-## How this repo maps to Media Programmer criteria
+## Criteria, in order
 
-| Criterion | Evidence in this repo |
-| --- | --- |
-| Personally built a media tool / automated a workflow | `src/media_toolkit.py`, `src/frame_pipeline.py`, `src/blender_scene.py` |
-| Create technical tasks from realistic workflows | [WORKFLOW.md](WORKFLOW.md) section 1, task spec format from real failure modes |
-| Scripts, tools, pipelines, reference solutions | Toolkit above plus production pipelines in [PORTFOLIO.md](PORTFOLIO.md) |
-| Automated checks, objective standards | `validate` exit code 0/1, `audio-check` LUFS, `sync`, `scenes`; 9 tests in `tests/` |
-| Evaluate generated code and media | WORKFLOW.md sections 3 and 4, evaluation rubric plus end-to-end example task |
-| Strong programming, Python preferred | All tools and Blender scene builders are Python, standard library plus ffmpeg |
-| Testing outputs, reproducible checks | `python3 -m unittest discover -s tests -v`, `python3 demo/run_demo.py` |
-| Public proof of skill | Playable portfolio on GitHub Pages, final videos in the portfolio-videos-v1 release |
+### 1. Create technical tasks based on realistic audio, video, graphics, 3D or animation workflows
 
-## Repository structure
+[WORKFLOW.md](WORKFLOW.md) section 1. Tasks are written from failure modes
+seen in production, for example mixed frame padding that makes ffmpeg drop
+frames. Each task spec states input, output, constraints, and acceptance
+criteria that a script can check.
 
-```text
-docs/index.html   GitHub Pages playable portfolio
-PORTFOLIO.md      Curated productions, stills, pipeline patterns, honest limits
-WORKFLOW.md       Task creation, automated checks, evaluation workflow
-src/              media_toolkit.py, frame_pipeline.py, blender_scene.py
-tests/            9 end-to-end tests with generated sample media
-demo/             run_demo.py, results.json
-examples/         Spec JSON and Blender parameter JSON
-assets/           Still frames from the real final renders
-```
+### 2. Develop scripts, plugins, tools, pipelines, reference solutions and automated checks
 
-## Problem
+- `src/media_toolkit.py`: seven subcommands, `probe`, `frames`, `scenes`,
+  `audio-check`, `normalize`, `validate`, `sync`.
+- `src/frame_pipeline.py`: frame sequence to MP4. It stages mixed-padding
+  frames under uniform names, reports missing frame indices, muxes
+  loudness-normalized audio, and validates the output.
+- `src/blender_scene.py`: headless Blender scene from a JSON parameter
+  file. Objects, materials, spin keyframes, orbiting camera, sun light,
+  Eevee. A plain Python dry-run prints the validated scene plan as JSON.
+- Automated checks: `validate` exit code 0 or 1, `audio-check` loudness
+  and true peak, `sync` offset estimate, `scenes` cut timestamps.
+- Reference solution: one complete task with commands and pass criteria in
+  [WORKFLOW.md](WORKFLOW.md) section 7.
 
-Media pipelines fail quietly: a renderer writes frame files with inconsistent
-zero padding and ffmpeg silently drops frames, an export lands at the wrong
-fps or resolution, audio is 10 LUFS under target, or a voice track drifts
-half a second out of sync. These tools turn each of those failure modes into
-a reproducible, scriptable check with objective pass/fail output.
+### 3. Evaluate generated code, processed media and technical deliverables
 
-## Features
+[WORKFLOW.md](WORKFLOW.md) section 3. Generated work is run and measured
+against the task spec. One criterion checks one thing, so a failure points
+at one fix.
 
-`src/media_toolkit.py`: one CLI, seven subcommands:
+### 4. Identify problems involving media formats, quality, synchronization, performance, rendering, reproducibility or pipeline integration
 
-| Command | What it does |
-| --- | --- |
-| `probe` | Duration, resolution, fps, codecs, sample rate as JSON |
-| `frames` | Extract frames at an interval plus a tiled contact sheet |
-| `scenes` | Scene-cut timestamps via ffmpeg scene scoring |
-| `audio-check` | Integrated loudness (LUFS), true peak, loudness range, silence spans |
-| `normalize` | Loudness-normalize audio to a target LUFS and report the measured result |
-| `validate` | Check a file against a JSON spec (size, fps, codecs, duration, audio); exit 0/1 |
-| `sync` | Estimate audio sync offset between two files by cross-correlating RMS envelopes |
+[WORKFLOW.md](WORKFLOW.md) section 4 has the check for each area: format
+with `validate` and `probe`, quality with `audio-check`, synchronization
+with `sync`, performance and rendering with frame counts, contact sheets,
+and scene cuts, reproducibility with the test suite, pipeline integration
+with JSON output and exit codes.
 
-`src/frame_pipeline.py`: frame sequence to MP4. Handles the mixed
-zero-padding that Remotion and chunked renders produce (`frame_00.png`,
-`frame_512.png`, `frame_0982.png`) by staging uniformly named symlinks,
-reports missing frame indices, muxes loudness-normalized audio, and
-validates the output.
+### 5. Public proof of skill
 
-`src/blender_scene.py`: headless Blender procedural scene renderer driven
-by a JSON parameter file (objects, materials, spin keyframes, orbiting
-camera, sun light, Eevee). Runs inside Blender for real renders and as a
-plain Python dry-run elsewhere, printing the validated scene plan as JSON
-so the automation contract is testable without Blender installed.
+- GitHub repository with media tools and automation scripts: this repo,
+  `src/`, `tests/`, `demo/`, `examples/`.
+- Public demo, portfolio, and documentation: the
+  [playable portfolio](https://saltudio.github.io/media-programmer-portfolio/),
+  [PORTFOLIO.md](PORTFOLIO.md), and [WORKFLOW.md](WORKFLOW.md).
+- Video, graphics, rendering, and 3D projects: eight selected productions
+  with final videos in the
+  [portfolio-videos-v1 release](https://github.com/saltudio/media-programmer-portfolio/releases/tag/portfolio-videos-v1),
+  plus the Bentang Jawa Blender scene still.
+- Blender tool: `src/blender_scene.py`, JSON-driven headless scene builder.
+- FFmpeg project: `src/media_toolkit.py` and `src/frame_pipeline.py`.
+- Not claimed: open-source contributions to media software. Tools or
+  plugins for Maya, Houdini, Unreal Engine, Unity, Adobe products, or
+  DaVinci Resolve. OpenCV, digital signal processing, or shader projects.
+
+### 6. Preferred qualifications
+
+- Substantive media tool and automated workflow: the toolkit above, used
+  for spec validation, loudness, sync, scene cuts, and frame muxing.
+- Python: all tools and scene builders are Python, standard library plus
+  ffmpeg and ffprobe.
+- Testing media outputs with reproducible checks: 9 tests generate their
+  own sample media and verify known answers. Run
+  `python3 -m unittest discover -s tests -v`.
 
 ## Usage
 
@@ -95,45 +99,47 @@ blender -b --python src/blender_scene.py -- examples/blender_params.json
 python3 src/blender_scene.py --dry-run examples/blender_params.json
 ```
 
-## Architecture
+## Repository structure
 
-- Standard library only. ffmpeg/ffprobe do the media work; Python handles
-  orchestration, parsing, and the sync-offset correlation.
-- JSON in, JSON out. Specs and scene parameters are JSON files, results are
-  JSON on stdout, validation failures are exit codes.
-- No state. Each command is independent and safe to run in parallel batches.
+```text
+docs/index.html   GitHub Pages playable portfolio
+PORTFOLIO.md      Selected productions, stills, pipeline notes, honest limits
+WORKFLOW.md       Task creation, evaluation, problem checks, example task
+src/              media_toolkit.py, frame_pipeline.py, blender_scene.py
+tests/            9 tests with generated sample media
+demo/             run_demo.py, results.json
+examples/         Spec JSON and Blender parameter JSON
+assets/           Still frames from the final renders
+```
 
-## QA checks and tests
-
-`tests/test_media_toolkit.py` generates its own sample media with ffmpeg
-lavfi sources and verifies behavior end to end: probe values, frame and
-contact-sheet extraction, scene cuts at known timestamps, loudness and
-silence detection, normalization moving loudness toward target, spec
-validation pass and fail, sync offset recovery on a known 700 ms delay,
-mixed-padding frame muxing, and the Blender dry-run plan.
+## Tests and demo
 
 ```bash
 python3 -m unittest discover -s tests -v
-# Ran 9 tests in ~2.3s: OK
-```
-
-## Demo
-
-```bash
 python3 demo/run_demo.py
 ```
 
-Generates a 6 second 640x360 test clip, then runs probe, frame extraction
-with contact sheet, scene detection, loudness and silence analysis, sync
-estimation against a copy delayed by exactly 500 ms (recovered offset:
-0.5 s), spec validation, the frame pipeline, and the Blender scene plan.
-Results are written to `demo/results.json`, frames and contact sheet to
-`demo/frames/`.
+The tests generate sample media with ffmpeg lavfi sources and check probe
+values, frame and contact-sheet extraction, scene cuts at known
+timestamps, loudness and silence detection, normalization toward target,
+spec validation pass and fail, sync offset recovery on a known 700 ms
+delay, mixed-padding frame muxing, and the Blender dry-run plan.
+
+The demo generates a 6 second 640x360 clip, runs the checks, recovers a
+500 ms audio delay as 0.5 s, and writes results to `demo/results.json`.
 
 ## Requirements
 
 Python 3.10+, ffmpeg and ffprobe on PATH. Blender 4.x only for actual
-renders through `blender_scene.py`; everything else runs without it.
+renders through `blender_scene.py`. Everything else runs without it.
+
+## Honest limits
+
+`src/blender_scene.py` is verified by syntax check and dry-run scene plan
+on a machine without Blender. It has not yet produced a final Eevee render
+from this exact script. The productions in PORTFOLIO.md used
+project-specific Blender Python scripts on cloud GPUs. Those scripts are
+not published here.
 
 ## License
 
