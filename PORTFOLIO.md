@@ -26,8 +26,12 @@ JSON-driven headless Blender scene builder.
 ## Latest 3D scene: Bentang Jawa road bike
 
 Blender mountain scene with PBR texture sets, procedural rider and road.
-Preview video is being rendered and will be added here. Still below is
-from the finished scene.
+The video is a 7 second camera preview: a smooth ease in-out orbit and
+pull back around the rider, 720x1280 at 30 fps, rendered with Blender
+Cycles on a cloud T4 in three chunks. The rider is static in this
+preview. It is a scene preview, not a finished film.
+
+[Watch / download preview](https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/bentang-jawa-preview.mp4)
 
 ![Bentang Jawa road bike](assets/bentang-jawa-road-bike.jpg)
 
@@ -190,7 +194,6 @@ Reproducible checks: 9 tests with generated media and known answers.
   GPUs, which are not published here.
 - Characters in these productions are procedural and stylized. They are not
   photoreal scanned humans.
-- Bentang Jawa preview video is still rendering. The still above is from
-  the finished scene, and the video link will replace this note when the
-  render lands.
+- Bentang Jawa is a camera preview of the finished scene, not a finished
+  film. The rider does not pedal in the preview.
 - Stills are frames from the real final files, downscaled to 480 px wide.
