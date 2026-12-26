@@ -28,15 +28,20 @@ JSON-driven headless Blender scene builder.
 City massing model built in Blender from OpenStreetMap footprints:
 313 buildings, 296 road segments, parks, and procedural palm and
 shade trees. The monument and four Ganesha statues are modelled
-procedurally in code. Rendered with Blender Cycles on a cloud T4 in
-four chunks, 1920x1080 at 30 fps, 8 second camera orbit. Building
-heights are estimates. The source data has no height tags for this
-area, so heights come from footprint size and building type. Facades
-are flat, with no windows. Map data © OpenStreetMap contributors,
+procedurally in code. The 23 second video at 1920x1080 and 30 fps is
+one continuous camera shot: orbit, approach, through the monument
+arch, then a slow pullback, with SFX faded in and out. It was
+rendered with Blender Cycles on a cloud T4 in six chunks. The final
+pullback was extended with ffmpeg motion interpolation from the
+rendered frames after cloud T4 capacity was unavailable, so that
+tail is not a native Blender re-render. Building heights are
+estimates. The source data has no height tags for this area, so
+heights come from footprint size and building type. Facades are
+flat, with no windows. Map data © OpenStreetMap contributors,
 licensed ODbL (openstreetmap.org/copyright), fetched 26 December 2026
 via the Overpass API.
 
-<video controls preload="metadata" width="640" poster="https://raw.githubusercontent.com/saltudio/media-programmer-portfolio/main/assets/simpang-lima-gumul.jpg" src="https://saltudio.github.io/media-programmer-portfolio/assets/simpang-lima-gumul-orbit.mp4"></video>
+<video controls preload="metadata" width="640" poster="https://raw.githubusercontent.com/saltudio/media-programmer-portfolio/main/assets/simpang-lima-gumul.jpg" src="https://saltudio.github.io/media-programmer-portfolio/assets/simpang-lima-gumul-smooth-tail.mp4"></video>
 
 [![Simpang Lima Gumul, Kediri](assets/simpang-lima-gumul.jpg)](https://saltudio.github.io/media-programmer-portfolio/)
 

@@ -60,10 +60,10 @@ footer{color:var(--muted);padding:44px 0 56px;font-size:14.5px}
 <p class="sub">Simpang Lima Gumul, Kediri, built in Blender from OpenStreetMap data, and the Bentang Jawa road bike scene. Both play inline.</p>
 <div class="grid latest">
 <article class="card landscape">
-<video controls preload="metadata" playsinline poster="assets/simpang-lima-gumul.jpg" src="assets/simpang-lima-gumul-orbit.mp4"></video>
+<video controls preload="metadata" playsinline poster="assets/simpang-lima-gumul.jpg" src="assets/simpang-lima-gumul-smooth-tail.mp4"></video>
 <div class="body"><span class="badge">Latest 3D scene</span><h3>Simpang Lima Gumul, Kediri</h3>
-<p class="meta">1920x1080, 30 fps, 8.0 s, camera orbit</p>
-<p class="tech">City massing model from OpenStreetMap footprints: 313 buildings, 296 road segments, parks and trees. The monument and four Ganesha statues are modelled procedurally, with palm and shade trees built in code. Blender Cycles on a cloud T4, rendered in four chunks. Building heights are estimates, the source data has no height tags for this area. Map data © OpenStreetMap contributors, ODbL.</p></div>
+<p class="meta">1920x1080, 30 fps, 23.0 s, one continuous camera shot with SFX</p>
+<p class="tech">City massing model from OpenStreetMap footprints: 313 buildings, 296 road segments, parks and trees. The monument and four Ganesha statues are modelled procedurally, with palm and shade trees built in code. One continuous Blender camera move: orbit, approach, through the monument arch, then a slow pullback. Rendered with Blender Cycles on a cloud T4 in six chunks. The final pullback was extended with ffmpeg motion interpolation from the rendered frames after cloud T4 capacity was unavailable, so that tail is not a native Blender re-render. Building heights are estimates, the source data has no height tags for this area, and facades are flat. Map data © OpenStreetMap contributors, ODbL.</p></div>
 </article>
 <article class="card">
 <video controls preload="metadata" playsinline poster="assets/bentang-jawa-road-bike.jpg" src="https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/bentang-jawa-preview.mp4"></video>
