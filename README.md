@@ -66,7 +66,8 @@ with JSON output and exit codes.
 - Video, graphics, rendering, and 3D projects: eight selected productions
   with final videos in the
   [portfolio-videos-v1 release](https://github.com/saltudio/media-programmer-portfolio/releases/tag/portfolio-videos-v1),
-  plus the Bentang Jawa Blender scene still.
+  plus the Simpang Lima Gumul city model (Blender, OpenStreetMap data,
+  © OpenStreetMap contributors, ODbL) and the Bentang Jawa Blender scene.
 - Blender tool: `src/blender_scene.py`, JSON-driven headless scene builder.
 - FFmpeg project: `src/media_toolkit.py` and `src/frame_pipeline.py`.
 - Open-source contribution: [lyric-motion-template](https://github.com/saltudio/lyric-motion-template),

@@ -25,6 +25,8 @@ h2{font-size:26px;margin:44px 0 6px;letter-spacing:-.01em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
 .card video,.card img.poster{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block;max-height:520px}
+.card.landscape video{aspect-ratio:16/9;max-height:none}
+.grid.latest{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{margin:0;font-size:18px}
 .meta{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.02em}
@@ -54,12 +56,18 @@ footer{color:var(--muted);padding:44px 0 56px;font-size:14.5px}
 </div>
 </header>
 
-<h2>Latest 3D scene</h2>
-<p class="sub">Bentang Jawa road bike. Blender mountain scene with PBR texture sets, procedural rider and road. The video is a camera preview of the scene, not a finished film.</p>
-<div class="grid">
+<h2>Latest 3D scenes</h2>
+<p class="sub">Simpang Lima Gumul, Kediri, built in Blender from OpenStreetMap data, and the Bentang Jawa road bike scene. Both play inline.</p>
+<div class="grid latest">
+<article class="card landscape">
+<video controls preload="metadata" playsinline poster="assets/simpang-lima-gumul.jpg" src="assets/simpang-lima-gumul-orbit.mp4"></video>
+<div class="body"><span class="badge">Latest 3D scene</span><h3>Simpang Lima Gumul, Kediri</h3>
+<p class="meta">1920x1080, 30 fps, 8.0 s, camera orbit</p>
+<p class="tech">City massing model from OpenStreetMap footprints: 313 buildings, 296 road segments, parks and trees. The monument and four Ganesha statues are modelled procedurally, with palm and shade trees built in code. Blender Cycles on a cloud T4, rendered in four chunks. Building heights are estimates, the source data has no height tags for this area. Map data © OpenStreetMap contributors, ODbL.</p></div>
+</article>
 <article class="card">
 <video controls preload="metadata" playsinline poster="assets/bentang-jawa-road-bike.jpg" src="https://github.com/saltudio/media-programmer-portfolio/releases/download/portfolio-videos-v1/bentang-jawa-preview.mp4"></video>
-<div class="body"><span class="badge">Latest 3D scene</span><h3>Bentang Jawa road bike</h3>
+<div class="body"><span class="badge">3D scene preview</span><h3>Bentang Jawa road bike</h3>
 <p class="meta">720x1280, 30 fps, 7.0 s, camera preview</p>
 <p class="tech">Ease in-out camera orbit and pull back around a static rider. PBR asphalt, rock and grass texture sets, HDRI lighting, procedural road and rider, Blender Cycles on a cloud T4 in three chunks.</p></div>
 </article>
@@ -85,7 +93,7 @@ footer{color:var(--muted);padding:44px 0 56px;font-size:14.5px}
 <tr><td>2. Develop scripts, plugins, tools, pipelines, reference solutions and automated checks</td><td><a href="https://github.com/saltudio/media-programmer-portfolio/tree/main/src">src/</a> toolkit: <code>media_toolkit.py</code> (7 subcommands), <code>frame_pipeline.py</code>, <code>blender_scene.py</code>. Production pipelines in the videos above. Automated checks for spec, loudness, sync, and scene cuts.</td></tr>
 <tr><td>3. Evaluate generated code, processed media and technical deliverables</td><td>WORKFLOW.md section 3. Output is run and measured against the task spec, one criterion at a time. Section 7 is one complete example task.</td></tr>
 <tr><td>4. Identify problems involving media formats, quality, synchronization, performance, rendering, reproducibility or pipeline integration</td><td>WORKFLOW.md section 4. Format with <code>validate</code> and <code>probe</code>, quality with <code>audio-check</code>, synchronization with <code>sync</code>, rendering with contact sheets and scene cuts, reproducibility with the test suite, integration with JSON output and exit codes.</td></tr>
-<tr><td>5. Public proof of skill</td><td>This page and the <a href="https://github.com/saltudio/media-programmer-portfolio">GitHub repo</a>. Eight Blender productions and three Three.js productions with final videos in the release. Blender tool <code>blender_scene.py</code>. FFmpeg project <code>media_toolkit.py</code>. Open-source contribution: <a href="https://github.com/saltudio/lyric-motion-template">lyric-motion-template</a>, MIT. Not claimed: tools for Maya, Houdini, Unreal Engine, Unity, Adobe products, or DaVinci Resolve, OpenCV, digital signal processing, or shader projects.</td></tr>
+<tr><td>5. Public proof of skill</td><td>This page and the <a href="https://github.com/saltudio/media-programmer-portfolio">GitHub repo</a>. Eight Blender productions and three Three.js productions with final videos in the release, plus the Simpang Lima Gumul and Bentang Jawa Blender scenes above. Blender tool <code>blender_scene.py</code>. FFmpeg project <code>media_toolkit.py</code>. Open-source contribution: <a href="https://github.com/saltudio/lyric-motion-template">lyric-motion-template</a>, MIT. Not claimed: tools for Maya, Houdini, Unreal Engine, Unity, Adobe products, or DaVinci Resolve, OpenCV, digital signal processing, or shader projects.</td></tr>
 <tr><td>6. Preferred qualifications</td><td>Substantive tool and automated workflow in <code>src/</code>. Python throughout, standard library plus ffmpeg. Reproducible checks: <a href="https://github.com/saltudio/media-programmer-portfolio/tree/main/tests">9 tests</a> with generated media and known answers.</td></tr>
 </table>
 

@@ -23,7 +23,24 @@ automation layer these productions needed: spec validation, loudness
 checks, sync offset estimation, mixed-padding frame muxing, and a
 JSON-driven headless Blender scene builder.
 
-## Latest 3D scene: Bentang Jawa road bike
+## Latest 3D scene: Simpang Lima Gumul, Kediri
+
+City massing model built in Blender from OpenStreetMap footprints:
+313 buildings, 296 road segments, parks, and procedural palm and
+shade trees. The monument and four Ganesha statues are modelled
+procedurally in code. Rendered with Blender Cycles on a cloud T4 in
+four chunks, 1920x1080 at 30 fps, 8 second camera orbit. Building
+heights are estimates. The source data has no height tags for this
+area, so heights come from footprint size and building type. Facades
+are flat, with no windows. Map data © OpenStreetMap contributors,
+licensed ODbL (openstreetmap.org/copyright), fetched 26 December 2026
+via the Overpass API.
+
+<video controls preload="metadata" width="640" poster="https://raw.githubusercontent.com/saltudio/media-programmer-portfolio/main/assets/simpang-lima-gumul.jpg" src="https://saltudio.github.io/media-programmer-portfolio/assets/simpang-lima-gumul-orbit.mp4"></video>
+
+[![Simpang Lima Gumul, Kediri](assets/simpang-lima-gumul.jpg)](https://saltudio.github.io/media-programmer-portfolio/)
+
+## 3D scene preview: Bentang Jawa road bike
 
 Blender mountain scene with PBR texture sets, procedural rider and road.
 The video is a 7 second camera preview: a smooth ease in-out orbit and
@@ -152,7 +169,8 @@ before the videos were uploaded.
   [playable portfolio page](https://saltudio.github.io/media-programmer-portfolio/),
   this file, and [WORKFLOW.md](WORKFLOW.md).
 - 3D and rendering projects: the eight Blender productions above, three
-  Three.js and WebGL productions, plus the Bentang Jawa Blender scene.
+  Three.js and WebGL productions, plus the Simpang Lima Gumul city model
+  and the Bentang Jawa Blender scene.
 - Blender tool: `src/blender_scene.py`. FFmpeg project:
   `src/media_toolkit.py` and `src/frame_pipeline.py`.
 - Open-source contribution: [lyric-motion-template](https://github.com/saltudio/lyric-motion-template),
